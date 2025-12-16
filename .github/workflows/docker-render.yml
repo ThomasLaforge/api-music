@@ -18,3 +18,7 @@ jobs:
           docker login -u ${{ secrets.DOCKERHUB_USERNAME }} -p ${{ secrets.DOCKERHUB_TOKEN }}
           docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/api-music .
           docker push ${{ secrets.DOCKERHUB_USERNAME }}/api-music
+      
+      - name: Deploy to Render
+        run: |
+          curl https://api.render.com/deploy/srv-d50i31v5r7bs739f5r20?key=ANB17jrVKs0
